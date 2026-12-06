@@ -32,4 +32,28 @@ const pages=[['プリント① 前半',[
 [['ただ人','ただの人',1],['の','の'],['ねぶたかりつる','眠たかった',1],['目もいと','目もたいそう'],['大きになりぬ。','大きくなった。',1]],
 [['「','「'],['いみじき折のこと','大変すばらしい折の言葉',1],['かな。」と、上も宮も','だなあ。」と、帝も中宮も'],['興ぜさせ給ふ。','面白がっていらっしゃる。',1]],
 [['なほ','やはり',1],['、かかることこそ','、このようなことは'],['めでたけれ。','すばらしい。',1]]]]];
-const main=document.querySelector('#main');function update(){document.querySelector('#count').textContent=`表示 ${document.querySelectorAll('.shown').length} / ${document.querySelectorAll('.blank').length}`};for(const [name,lines] of pages){const h=document.createElement('h2');h.textContent=name;main.append(h);const sheet=document.createElement('section');sheet.className='sheet';for(const parts of lines){const pair=document.createElement('div');pair.className='pair';const o=document.createElement('div');o.className='line';const t=document.createElement('div');t.className='line translation';for(const [old,modern,hide] of parts){const s=document.createElement('span');s.textContent=old;if(hide)s.className='target';o.append(s);const b=document.createElement(hide?'button':'span');b.textContent=modern;if(hide){b.className='blank';b.setAttribute('aria-label','現代語訳を表示');b.onclick=()=>{b.classList.toggle('shown');update()}}t.append(b)}pair.append(o,t);sheet.append(pair)}main.append(sheet)}for(const [id,show] of [['show',true],['hide',false]])document.getElementById(id).onclick=()=>{document.querySelectorAll('.blank').forEach(b=>b.classList.toggle('shown',show));update()};update();</script></html>
+const main=document.querySelector('#main');function update(){document.querySelector('#count').textContent=`表示 ${document.querySelectorAll('.shown').length} / ${document.querySelectorAll('.blank').length}`};for(const [name,lines] of pages){const h=document.createElement('h2');h.textContent=name;main.append(h);const sheet=document.createElement('section');sheet.className='sheet';for(const parts of lines){const pair=document.createElement('div');pair.className='pair';const o=document.createElement('div');o.className='line';const t=document.createElement('div');t.className='line translation';for(const [old,modern,hide] of parts){const s=document.createElement('span');s.textContent=old;if(hide)s.className='target';o.append(s);const b=document.createElement(hide?'button':'span');b.textContent=modern;if(hide){b.className='blank';b.setAttribute('aria-label','現代語訳を表示');b.onclick=()=>{b.classList.toggle('shown');update()}}t.append(b)}pair.append(o,t);sheet.append(pair)}main.append(sheet)}for(const [id,show] of [['show',true],['hide',false]])document.getElementById(id).onclick=()=>{document.querySelectorAll('.blank').forEach(b=>b.classList.toggle('shown',show));update()};update();</script><style>.honor{color:#245b99;text-decoration:underline;text-decoration-style:dotted;cursor:pointer}.grammar{background:#fffdf7;border:1px solid #d8d1c2;border-radius:10px;padding:16px;margin:20px 0}.grammar details{padding:10px;border-bottom:1px solid #ddd}.grammar summary{cursor:pointer;color:#245b99}dialog{max-width:min(85vw,500px);border:1px solid #aaa;border-radius:12px;padding:20px;color:#292820;background:#fffdf7}dialog::backdrop{background:#0006}</style><dialog id="explain"><h2 id="term"></h2><p id="desc" style="white-space:pre-line"></p><button onclick="this.closest('dialog').close()">閉じる</button></dialog><script>
+const notes={
+'参り給ひ':'参り：謙譲の本動詞（参上する）。参上先への敬意。\n給ひ：尊敬の補助動詞。作者から大納言への敬意。',
+'奏し給ふ':'奏し：謙譲の本動詞（帝に申し上げる）。帝への敬意。\n給ふ：尊敬の補助動詞。作者から大納言への敬意。',
+'候ふ':'謙譲の本動詞（お仕えする）。作者から仕える相手への敬意。',
+'奏すなり。':'奏す：謙譲の本動詞。帝への敬意。なりは伝聞・推定の助動詞で、敬語ではない。',
+'明け侍りぬなり。':'侍り：丁寧の補助動詞。発言者から聞き手への敬意。',
+'な大殿籠りおはしましそ。':'大殿籠り：尊敬の本動詞（寝る）。おはしまし：尊敬の補助動詞。二重尊敬。な〜そは、禁止。',
+'おぼいたらぬ':'おぼす（思す）：尊敬の本動詞（お思いになる）。大納言への敬意。',
+'何しにさ申しつらむ':'申し：謙譲の本動詞（申し上げる）。発言の相手への敬意。',
+'寄りかからせ給ひ':'せ：尊敬の助動詞「す」の連用形。給ひ：尊敬の補助動詞。二重尊敬。作者から帝への敬意。',
+'眠らせ給ふ':'せ：尊敬の助動詞「す」の連用形。給ふ：尊敬の補助動詞。二重尊敬。作者から帝への敬意。',
+'見奉らせ給へ。':'奉ら：謙譲の補助動詞。見る対象である帝への敬意。せ：尊敬の助動詞「す」。給へ：尊敬の補助動詞。見る人への敬意。',
+'大殿籠るべきかは。':'大殿籠る：尊敬の本動詞。寝る人（帝）への敬意。べき＋かは：反語。',
+'申させ給へば、':'申さ：謙譲の本動詞。せ：尊敬の助動詞「す」。給へ：尊敬の補助動詞。尊敬は発言者の大納言への敬意。',
+'笑ひ聞こえさせ給ふ':'聞こえ：謙譲の補助動詞。させ：尊敬の助動詞「さす」。給ふ：尊敬の補助動詞。尊敬は中宮への敬意。',
+'知らせ給はぬ':'知らす：尊敬の本動詞（ご存じである）。給は：尊敬の補助動詞。ぬ：打消「ず」の連体形。帝への敬意。',
+'うちおどろかせ給ひて、':'せ：尊敬の助動詞「す」。給ひ：尊敬の補助動詞。二重尊敬。帝への敬意。',
+'たづねさせ給ふ':'させ：尊敬の助動詞「さす」。給ふ：尊敬の補助動詞。二重尊敬。帝への敬意。',
+'うち出だし給へる':'給へ：尊敬の補助動詞「給ふ」の已然形。大納言への敬意。る：存続の助動詞「り」の連体形。',
+'興ぜさせ給ふ。':'させ：尊敬の助動詞「さす」。給ふ：尊敬の補助動詞。二重尊敬。帝・中宮への敬意。'};
+function explain(k){document.querySelector('#term').textContent=k;document.querySelector('#desc').textContent=notes[k];document.querySelector('#explain').showModal()}
+for(const el of document.querySelectorAll('.line:not(.translation) span')){const k=el.textContent;if(notes[k]){el.classList.add('honor');el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>explain(k);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explain(k)}}}}
+const g=document.createElement('section');g.className='grammar';g.innerHTML='<h2>敬語の解説・定期テスト対策</h2><p>青い原文をタップすると敬語の解説が表示されます。</p><p>尊敬語＝動作主への敬意／謙譲語＝動作の受け手などへの敬意／丁寧語＝聞き手への敬意。</p><p>本動詞は単独で意味を持ち、補助動詞は他の動詞に意味を添える。尊敬の「す・さす」と「給ふ」が重なると二重尊敬になる。</p><small>以下は本文に基づく一般的な古典文法の解説です。学校の敬語欄との完全照合はしていません。</small>';for(const [k,v] of Object.entries(notes)){const d=document.createElement('details');const a=document.createElement('summary');a.textContent=k;const b=document.createElement('p');b.style.whiteSpace='pre-line';b.textContent=v;d.append(a,b);g.append(d)}document.querySelector('main').append(g);const link=document.createElement('button');link.textContent='敬語解説一覧へ';link.onclick=()=>g.scrollIntoView({behavior:'smooth'});document.querySelector('.tools').append(link);
+</script></html>
